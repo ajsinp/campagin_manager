@@ -1,0 +1,5 @@
+echo "node_modules/
+.next/
+dist/
+.env
+*.log" > .gitignore

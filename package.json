@@ -1,0 +1,10 @@
+{
+  "name": "campaign-manager",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"campaign_manager,backend\" -c \"blue,green\" \"npm run dev --prefix campaign_manager\" \"npm run dev --prefix backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
