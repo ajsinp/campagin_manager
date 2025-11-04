@@ -10,18 +10,18 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = 5000;
 
-// ✅ JSON file path
+
 const DATA_FILE = path.resolve("campaign.json");
 
 app.use(cors());
 app.use(express.json());
 
-// ✅ Ensure data file exists
+
 if (!fs.existsSync(DATA_FILE)) {
   fs.writeFileSync(DATA_FILE, JSON.stringify({ campaign: [] }, null, 2));
 }
 
-// ✅ GET all campaigns
+
 app.get("/campaign", (req, res) => {
   try {
     const content = fs.readFileSync(DATA_FILE, "utf-8");
@@ -33,7 +33,7 @@ app.get("/campaign", (req, res) => {
   }
 });
 
-// ✅ POST new campaign
+
 app.post("/campaign", (req, res) => {
   const { name, type, description } = req.body;
   if (!name || !type || !description) {
@@ -63,7 +63,7 @@ app.post("/campaign", (req, res) => {
   }
 });
 
-// ✅ CLEAR all campaigns (used on reload)
+
 app.get("/clear", (req, res) => {
   try {
     fs.writeFileSync(DATA_FILE, JSON.stringify({ campaign: [] }, null, 2));
@@ -75,5 +75,5 @@ app.get("/clear", (req, res) => {
 });
 
 app.listen(PORT, () =>
-  console.log(`✅ Server running at http://localhost:${PORT}`)
+  console.log(`Server running at http://localhost:${PORT}`)
 );
