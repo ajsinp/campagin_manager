@@ -9,7 +9,7 @@ import {
 } from "recharts";
 import Card from "./ui/Card";
 import Link from "next/link";
-import CampaignTable from "./CampaignTable";
+
 
 const data = [
   { name: "Jan", sent: 300 },
